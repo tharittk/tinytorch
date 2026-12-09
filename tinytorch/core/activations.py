@@ -224,7 +224,7 @@ class SoftmaxFunction(Function):
         exp_values = np.exp(x - max_x)
         sum_exp = np.sum(exp_values, axis=self.dim, keepdims=True)
         # In case of fully-masked slice, every x is -inf, sum will be zero. Replace with one.
-        sum_exp = np.where(sum_exp < TOLERANCE, 1, sum_exp)
+        sum_exp = np.where(sum_exp == 0, 1, sum_exp)
         return exp_values / sum_exp
 
 
