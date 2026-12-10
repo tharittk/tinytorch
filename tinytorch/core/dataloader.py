@@ -190,7 +190,6 @@ class DataLoader:
         chunks = []
         for i in range(0, len(indices), self.batch_size):
             chunks.append(indices[i:min(i+self.batch_size, len(indices))])
-        print(f"[debug] {chunks=}")
         
         for chunk in chunks:
             yield self._collate_batch([self.dataset[i] for i in chunk])
