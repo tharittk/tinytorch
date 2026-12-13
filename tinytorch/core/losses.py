@@ -147,7 +147,7 @@ class CrossEntropyFunction(Function):
         if not np.all((0 <= targets) & (targets < num_classes) & cast_diff):
             raise ValueError
 
-        log_probs = log_softmax(logits).numpy()
+        log_probs = LogSoftmax().forward(logits)
         # select probablity of the select class (targets)
         targets = targets.astype(int)
         batch_size = logits.shape[0]
