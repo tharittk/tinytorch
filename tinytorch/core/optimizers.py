@@ -216,6 +216,8 @@ class SGD(Optimizer):
         - Keep the parameter's dtype: .astype(param.data.dtype, copy=False)
         """
         for i, p in enumerate(self.params):
+            if p.grad is None:
+                continue
             param = p.data.astype(p.data.dtype, copy=False)
             v = self.momentum_buffers[i]
             if v is None:
@@ -338,6 +340,8 @@ def step(self):
     """
 
     for i, p in enumerate(self.params):
+        if p.grad is None:
+            continue
         param = p.data.astype(dtype=p.data.dtype, copy=False)
         grad = self._extract_gradient(p)
         
