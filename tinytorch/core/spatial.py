@@ -313,8 +313,9 @@ class Conv2d:
         """
         validate_4d_input(x, "Conv2d")
         
-        out = Conv2dFunction.apply(x, self.weight, self.bias, layer=self)
-        return out 
+        if self.bias is not None:
+            return Conv2dFunction.apply(x, self.weight, self.bias, layer=self)
+        return Conv2dFunction.apply(x, self.weight, layer=self)
         
 
     def parameters(self) -> list[Tensor]:
